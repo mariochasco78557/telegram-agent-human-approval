@@ -29,10 +29,10 @@ allowlisted tools, and every write goes through code-owned guards and a human ta
 
 - **The model holds no write credential.** Its action tools only forward a proposal to the bot over a local socket.
 - **Exactly-once effect.** Double taps, concurrent callbacks and a crash mid-write still produce one write.
-- **Injection is contained, not guessed.** Third-party text taints the turn before it is read; tainted cards are labelled and never run on their own.
+- **Injection is contained, not guessed.** Third-party text taints the turn before it is read. Tainted cards are labelled and never run on their own.
 - **Runs with no keys.** Mock Telegram and a scripted model drive the real MCP servers, socket, card store and ledger.
 
-It is the pattern behind the assistant the author has used daily since September 2026 for his teaching work at a
+It is the pattern behind the assistant I have been using daily since September 2026 at a
 public secondary school in Navarra, Spain. That system is private. This repository is a clean-room
 reimplementation with fictional data ("Riverside Secondary", groups such as `TECH-1A` and `ROBOTICS-2`).
 
@@ -103,7 +103,7 @@ Card states: [`docs/card-lifecycle.md`](docs/card-lifecycle.md).
 | Code-owned guards on every proposal | `src/proposals.js` | `cards.test.js` |
 | Human approval with TTL; exactly-once effect | `src/cards/` | `idempotency.test.js`, scenarios `double-tap`, `crash`, `expiry` |
 | Taint tracking for forwarded and third-party text | `mcp/read-server.js`, `src/turn.js` | `taint.test.js`, scenario `tainted` |
-| Drafts are saved, never sent; executors have no network path | `src/executors/` | `no-write-path.test.js` (static) |
+| Drafts are saved, never sent. Executors have no network path | `src/executors/` | `no-write-path.test.js` (static) |
 | Token via `systemd-creds`; scrubbed from logs | `deploy/`, `src/log.js` | `api.test.js` |
 | Hardened system unit, metadata-only `OnFailure` alerts | `deploy/systemd/`, `src/alert.js` | `alert.test.js`, CI `systemd-analyze verify` |
 | Optional privacy bridge, fails closed | `src/privacy-bridge.js` | `privacy-bridge.test.js`, scenario `privacy` |
@@ -135,14 +135,14 @@ The token is read from `$CREDENTIALS_DIRECTORY/telegram-token`; an environment t
   75 % branches. Current figures: 98 % lines, 85 % branches.
 - **Not measured:** how a real model behaves. The scripted model in `bin/fake-claude.js` follows keyword rules; it
   shows that the plumbing holds even when the model obeys an injection, not that a real model resists one.
-- **Not measured:** the `systemd-analyze security` score on a real host. CI prints it; it is not recorded here yet.
+- **Not measured:** the `systemd-analyze security` score on a real host. CI prints it, but it is not recorded here yet.
 
 ## Limitations
 
 - One owner, one process. The exactly-once argument relies on a single writer of `cards.json`.
 - Long polling only; the bot refuses to start if a webhook is set.
-- The socket does not check the peer uid (Node does not expose `SO_PEERCRED`); file permissions and the per-turn token do that job.
-- With the privacy bridge on, the owner's text, the model's answer and proposals are covered. Third-party text read by the MCP server is not redacted in this version.
+- The socket does not check the peer uid (Node does not expose `SO_PEERCRED`). File permissions and the per-turn token do that job.
+- With the privacy bridge on, the owner's text, the model's answer and proposals are covered, but third-party text read by the MCP server is not redacted in this version.
 - `systemd-creds` without a TPM protects copies and backups of the token, not the token against root on the host.
 - Text messages only. No voice, photos or files.
 
