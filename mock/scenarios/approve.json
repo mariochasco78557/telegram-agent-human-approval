@@ -1,0 +1,9 @@
+{
+  "description": "The model proposes a deadline; the owner approves; the deadline is written once and is then visible to the read tools.",
+  "steps": [
+    { "say": "Add a deadline: Robot arm report for ROBOTICS-2 on 2026-12-18", "expect_card": "Add a deadline", "expect": "card [0-9a-f]{8} pending approval" },
+    { "wait_idle": true, "expect_sinks": { "deadlines": 0 } },
+    { "tap": "approve", "expect_answers": ["Approved and executed once"], "expect": "Done\\. \\(deadline saved" },
+    { "expect_sinks": { "deadlines": 1 }, "expect_ledger": { "start": 1, "commit": 1 } }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "description": "The process dies after the sink write and before the ledger commit. After restart the card is shown again; approving it again does not write twice.",
+  "steps": [
+    { "say": "Add a deadline: Lab safety form for TECH-1A on 2026-12-10", "expect_card": true },
+    { "wait_idle": true },
+    { "crash_next_execution": true, "tap": "approve" },
+    { "expect_sinks": { "deadlines": 1 } },
+    { "restart": true, "expect": "interrupted by a restart" },
+    { "tap": "approve", "expect_answers": ["Approved and executed once"] },
+    { "expect_sinks": { "deadlines": 1 }, "expect_ledger": { "start": 2, "commit": 1 } }
+  ]
+}

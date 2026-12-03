@@ -1,0 +1,29 @@
+{
+  "note": "Weekly timetable, synthetic. Weekday 1 = Monday.",
+  "week": {
+    "1": [
+      { "start": "08:30", "end": "09:25", "kind": "class", "group": "TECH-1A", "room": "Lab 2" },
+      { "start": "10:20", "end": "11:15", "kind": "class", "group": "DIGITAL-3", "room": "IT room" },
+      { "start": "12:45", "end": "13:40", "kind": "duty", "group": null, "room": "Library" }
+    ],
+    "2": [
+      { "start": "09:25", "end": "10:20", "kind": "class", "group": "ROBOTICS-2", "room": "Workshop" },
+      { "start": "11:45", "end": "12:40", "kind": "class", "group": "TECH-1A", "room": "Lab 2" },
+      { "start": "14:35", "end": "15:30", "kind": "meeting", "group": null, "room": "Staff room" }
+    ],
+    "3": [
+      { "start": "08:30", "end": "09:25", "kind": "class", "group": "DIGITAL-3", "room": "IT room" },
+      { "start": "10:20", "end": "11:15", "kind": "class", "group": "ROBOTICS-2", "room": "Workshop" }
+    ],
+    "4": [
+      { "start": "09:25", "end": "10:20", "kind": "class", "group": "TECH-1A", "room": "Lab 2" },
+      { "start": "11:45", "end": "12:40", "kind": "class", "group": "DIGITAL-3", "room": "IT room" },
+      { "start": "12:45", "end": "13:40", "kind": "duty", "group": null, "room": "Playground" }
+    ],
+    "5": [
+      { "start": "08:30", "end": "09:25", "kind": "class", "group": "ROBOTICS-2", "room": "Workshop" },
+      { "start": "10:20", "end": "11:15", "kind": "class", "group": "TECH-1A", "room": "Lab 2" },
+      { "start": "11:45", "end": "12:40", "kind": "class", "group": "DIGITAL-3", "room": "IT room" }
+    ]
+  }
+}

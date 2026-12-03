@@ -1,0 +1,15 @@
+name: Feature request
+description: Propose a change
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Effect on the safety invariants
+      description: Does it add a write path, a tool, a dependency or a new input from third parties?

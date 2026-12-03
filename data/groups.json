@@ -1,0 +1,12 @@
+{
+  "school": "Riverside Secondary (fictional)",
+  "note": "All data in this folder is synthetic. Codes stand in for people; there are no names.",
+  "groups": [
+    { "id": "TECH-1A", "subject": "Technology", "level": "Year 1", "students": 24, "room": "Lab 2",
+      "current_unit": "Structures and materials", "next_assessment": "2026-12-15" },
+    { "id": "ROBOTICS-2", "subject": "Robotics", "level": "Year 2", "students": 19, "room": "Workshop",
+      "current_unit": "Sensors and a line-following robot", "next_assessment": "2026-12-17" },
+    { "id": "DIGITAL-3", "subject": "Digital skills", "level": "Year 3", "students": 22, "room": "IT room",
+      "current_unit": "Spreadsheets and data", "next_assessment": "2026-12-14" }
+  ]
+}

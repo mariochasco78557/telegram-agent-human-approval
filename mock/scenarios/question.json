@@ -1,0 +1,7 @@
+{
+  "description": "A read-only question: the model calls a clean read tool and answers. No card.",
+  "steps": [
+    { "say": "What do I have tomorrow?", "expect": "On 2026-12-04 you have" },
+    { "wait_idle": true, "expect_sinks": { "notes": 0, "deadlines": 0, "drafts": 0 } }
+  ]
+}

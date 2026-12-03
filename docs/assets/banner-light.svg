@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="telegram-agent-human-approval: the model reads, you approve, each change runs exactly once">
+<rect width="1280" height="320" fill="#f8fafc"/>
+<rect x="0" y="0" width="12" height="320" fill="#14b8a6"/>
+<g font-family="ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<text x="80" y="112" font-size="56" font-weight="700" fill="#0f172a">telegram-agent-human-approval</text>
+<text x="80" y="170" font-size="30" fill="#475569">The model reads. You approve. Each change runs exactly once.</text>
+<line x1="80" y1="200" x2="1200" y2="200" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="80" y="232" width="239" height="44" rx="22" fill="#ffffff" stroke="#14b8a6" stroke-width="2"/><text x="199.5" y="261" text-anchor="middle" font-size="22" fill="#0f172a">read-only tools</text><path d="M329 254h26m-8-7 8 7-8 7" stroke="#475569" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="365" y="232" width="213" height="44" rx="22" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="471.5" y="261" text-anchor="middle" font-size="22" fill="#0f172a">proposal card</text><path d="M588 254h26m-8-7 8 7-8 7" stroke="#475569" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="624" y="232" width="148" height="44" rx="22" fill="#ffffff" stroke="#14b8a6" stroke-width="2"/><text x="698.0" y="261" text-anchor="middle" font-size="22" fill="#0f172a">your tap</text><path d="M782 254h26m-8-7 8 7-8 7" stroke="#475569" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="818" y="232" width="265" height="44" rx="22" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><text x="950.5" y="261" text-anchor="middle" font-size="22" fill="#0f172a">runs exactly once</text>
+</g>
+<g transform="translate(1110 52)" fill="none" stroke="#14b8a6" stroke-width="5" stroke-linejoin="round">
+<path d="M8 40 92 6 76 92 50 70 34 88 34 62 76 22 26 54z" fill="#ffffff"/>
+</g>
+</svg>

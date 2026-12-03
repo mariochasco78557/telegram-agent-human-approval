@@ -1,0 +1,10 @@
+{
+  "description": "A card left alone for more than 24 hours expires and can no longer be approved.",
+  "steps": [
+    { "say": "Note: order more servo motors", "expect_card": true },
+    { "wait_idle": true },
+    { "advance_hours": 25, "tick": true, "expect": "Expired\\. Nothing was changed" },
+    { "tap": "approve", "expect_answers": ["expired"] },
+    { "expect_sinks": { "notes": 0 }, "expect_ledger": { "start": 0, "commit": 0 } }
+  ]
+}

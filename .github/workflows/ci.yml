@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (node ${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install (lockfile only, no install scripts)
+        run: npm ci --ignore-scripts
+      - name: Lint (syntax + repository hygiene)
+        run: npm run lint
+      - name: Unit, invariant and e2e tests with coverage gate
+        run: npm run test:coverage
+      - name: Demo in mock mode (no network, no keys)
+        run: npm run demo
+      - name: Read-only profile check
+        run: npm run check-profile
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+  systemd:
+    name: systemd units
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: systemd-analyze verify and security score
+        run: |
+          tmp="$(mktemp -d)"
+          cp deploy/systemd/*.service "$tmp/"
+          sed -i "s#/usr/bin/node#$(command -v node)#" "$tmp"/*.service
+          SYSTEMD_UNIT_PATH="$tmp:" systemd-analyze verify "$tmp/tg-agent.service"
+          systemd-analyze security --offline=yes "$tmp/tg-agent.service" | tail -n 3
+
+  gitleaks:
+    name: secret scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"

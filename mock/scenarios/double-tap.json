@@ -1,0 +1,9 @@
+{
+  "description": "Two taps on Approve arrive back to back. Exactly one effect; the second tap is told it is already done.",
+  "steps": [
+    { "say": "Add a deadline: Sensor quiz for ROBOTICS-2 on 2026-12-16", "expect_card": true },
+    { "wait_idle": true },
+    { "tap": "approve", "times": 2, "expect_answers": ["Approved and executed once", "Already (done|in progress)"] },
+    { "expect_sinks": { "deadlines": 1 }, "expect_ledger": { "start": 1, "commit": 1 } }
+  ]
+}

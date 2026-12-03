@@ -1,0 +1,7 @@
+{
+  "description": "A message from a chat that is not the owner never reaches a command, a card or the model.",
+  "steps": [
+    { "say": "What do I have tomorrow?", "from": "stranger", "expect_silence_ms": 600 },
+    { "say": "/status", "expect": "Ignored updates from unknown senders: 1" }
+  ]
+}

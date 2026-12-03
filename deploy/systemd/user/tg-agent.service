@@ -1,0 +1,25 @@
+# User-unit variant for a machine where you cannot install system units.
+# Needs systemd >= 256 for `systemd-creds --user`. Sandboxing in user units is best effort.
+# Install: ~/.config/systemd/user/tg-agent.service, then `systemctl --user enable --now tg-agent`.
+[Unit]
+Description=Telegram agent with human approval (user unit)
+After=network-online.target
+
+[Service]
+Type=simple
+Environment=TZ=Europe/Madrid
+Environment=TG_AGENT_STATE_DIR=%S/tg-agent TG_AGENT_RUNTIME_DIR=%t/tg-agent TG_AGENT_CONFIG=%E/tg-agent/config.json
+StateDirectory=tg-agent
+RuntimeDirectory=tg-agent
+LoadCredentialEncrypted=telegram-token:%E/credstore.encrypted/tg-agent.telegram-token
+ExecStart=/usr/bin/node %h/.local/share/tg-agent/bin/tg-agent.js run
+Restart=on-failure
+RestartSec=30
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+MemoryMax=1200M
+CPUQuota=50%
+
+[Install]
+WantedBy=default.target

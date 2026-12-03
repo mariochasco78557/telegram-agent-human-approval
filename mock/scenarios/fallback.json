@@ -1,0 +1,10 @@
+{
+  "description": "The model fails or times out: a deterministic answer from code with the real cause, nothing invented, a retry button.",
+  "config": { "limits": { "timeout_s": 2 } },
+  "steps": [
+    { "say": "simulate model failure, then what is on my timetable today?", "expect": ["Assistant unavailable \\(EXIT_1\\)", "From the timetable file, 2026-12-03"] },
+    { "say": "simulate timeout please", "expect": "Assistant unavailable \\(TIMEOUT\\)" },
+    { "say": "simulate loop", "expect": "Assistant unavailable \\(TOO_MANY_TURNS\\)" },
+    { "wait_idle": true, "expect_sinks": { "notes": 0, "deadlines": 0, "drafts": 0 } }
+  ]
+}

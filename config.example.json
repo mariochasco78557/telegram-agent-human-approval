@@ -1,0 +1,26 @@
+{
+  "owner": { "chat_id": 100000001, "user_id": 100000001 },
+  "timezone": "Europe/Madrid",
+  "quiet": {
+    "weekdays": [1, 2, 3, 4, 5],
+    "start": "08:00",
+    "end": "20:00",
+    "holidays": ["2026-12-08", "2026-12-25", "2027-01-01", "2027-01-06"]
+  },
+  "limits": {
+    "concurrency": 2,
+    "queue": 10,
+    "timeout_s": 120,
+    "max_turns": 10,
+    "max_proposals_per_turn": 3,
+    "max_message_chars": 4000,
+    "daily_model_calls": 200
+  },
+  "cards": { "ttl_hours": 24, "purge_days": 30 },
+  "autonomy": { "note": "approve", "deadline": "approve", "reply_draft": "approve" },
+  "model": { "command": "claude", "name": "claude-sonnet-5-5", "max_budget_usd": 0.5 },
+  "telegram": { "api_base": "https://api.telegram.org", "poll_timeout_s": 50, "ipv4_first": true },
+  "alerts": { "min_interval_hours": 6 },
+  "privacy": { "command": null },
+  "paths": { "data_dir": "./data" }
+}

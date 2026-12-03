@@ -1,0 +1,37 @@
+# OnFailure handler: tg-agent-alert@<failed unit>.service. Sends metadata only, never journal lines.
+# Point other units at it too:  OnFailure=tg-agent-alert@%n.service
+[Unit]
+Description=Telegram failure alert for %i
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+User=tg-agent
+StateDirectory=tg-agent
+StateDirectoryMode=0700
+Environment=TZ=Europe/Madrid
+Environment=TG_AGENT_STATE_DIR=%S/tg-agent TG_AGENT_CONFIG=/etc/tg-agent/config.json
+LoadCredentialEncrypted=telegram-token:/etc/credstore.encrypted/tg-agent.telegram-token
+ExecStart=/usr/bin/node /opt/tg-agent/bin/tg-agent.js alert %i
+TimeoutStartSec=60
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+MemoryMax=256M

@@ -1,0 +1,9 @@
+{
+  "note": "Synthetic deadlines. Approved proposals are written to the state sinks, never to this file.",
+  "deadlines": [
+    { "title": "Bridge prototype photos", "due": "2026-12-09", "group_id": "TECH-1A" },
+    { "title": "Spreadsheet quiz", "due": "2026-12-14", "group_id": "DIGITAL-3" },
+    { "title": "Sensor wiring checklist", "due": "2026-12-11", "group_id": "ROBOTICS-2" },
+    { "title": "Term marks entered", "due": "2026-12-18", "group_id": null }
+  ]
+}

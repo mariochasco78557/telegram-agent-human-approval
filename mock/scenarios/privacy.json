@@ -1,0 +1,10 @@
+{
+  "description": "With the privacy bridge on, the model only sees codes; the owner's card shows the real (fictional) name, restored locally.",
+  "privacy": true,
+  "steps": [
+    { "say": "Note: Robin Ashgrove missed the robotics practical, plan a catch-up", "expect_card": "Robin Ashgrove" },
+    { "wait_idle": true, "expect_model_never_saw": "Robin Ashgrove" },
+    { "tap": "approve", "expect_answers": ["Approved and executed once"] },
+    { "expect_sinks": { "notes": 1 } }
+  ]
+}

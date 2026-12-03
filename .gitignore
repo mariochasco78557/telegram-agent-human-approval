@@ -1,0 +1,10 @@
+node_modules/
+state/
+coverage/
+*.cred
+*.credential
+.env
+.env.*
+!.env.example
+config.json
+.DS_Store

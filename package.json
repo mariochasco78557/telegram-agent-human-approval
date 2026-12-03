@@ -1,0 +1,26 @@
+{
+  "name": "telegram-agent-human-approval",
+  "version": "0.1.0",
+  "description": "Single-owner Telegram agent: the LLM reads through allowlisted tools, every write is a proposal card you approve, executed exactly once.",
+  "license": "MIT",
+  "author": "Mario Chasco",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.8"
+  },
+  "bin": {
+    "tg-agent": "bin/tg-agent.js"
+  },
+  "scripts": {
+    "start": "node bin/tg-agent.js run",
+    "demo": "node bin/tg-agent.js demo",
+    "test": "node --test \"test/*.test.js\"",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-lines=85 --test-coverage-branches=75 --test-coverage-exclude=\"test/**\" --test-coverage-exclude=\"mock/**\" --test-coverage-exclude=\"bin/fake-claude.js\" \"test/*.test.js\"",
+    "e2e": "node --test test/e2e.test.js",
+    "lint": "node scripts/lint.js",
+    "check-profile": "node bin/tg-agent.js check-profile",
+    "assets": "node scripts/render-demo-svg.js",
+    "check": "npm run lint && npm run test:coverage && npm run demo"
+  }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="416" viewBox="0 0 560 416" role="img" aria-label="Illustration of a proposal card in Telegram, with fictional data">
+<rect width="560" height="416" rx="16" fill="#dfe8d8"/>
+<g font-family="ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="560" height="56" rx="16" fill="#517da2"/><rect y="40" width="560" height="16" fill="#517da2"/>
+<circle cx="36" cy="28" r="16" fill="#14b8a6"/><text x="36" y="34" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+<text x="62" y="25" font-size="16" font-weight="700" fill="#fff">Demo agent</text>
+<text x="62" y="44" font-size="13" fill="#d6e4f0">bot</text>
+<rect x="250" y="76" width="290" height="40" rx="14" fill="#effdde"/>
+<text x="266" y="101" font-size="14" fill="#1f2937">Add a deadline: Robot arm report</text>
+<rect x="20" y="132" width="420" height="180" rx="14" fill="#ffffff"/>
+<text font-size="14" fill="#1f2937">
+<tspan x="36" y="160" font-weight="700">Proposal a1b2c3d4: Add a deadline</tspan>
+<tspan x="36" y="186">Title: Robot arm report</tspan>
+<tspan x="36" y="208">Due: 2026-12-18</tspan>
+<tspan x="36" y="230">Group: ROBOTICS-2</tspan>
+<tspan x="36" y="264" fill="#64748b">Key 3f9c1e7a52d0 · expires 2026-12-04 10:00</tspan>
+<tspan x="36" y="288">Waiting for your decision.</tspan>
+</text>
+<text x="420" y="302" font-size="11" fill="#94a3b8" text-anchor="end">10:02</text>
+<g font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">
+<rect x="20" y="320" width="136" height="40" rx="10" fill="#3f6e91" fill-opacity=".85"/><text x="88" y="345">Approve</text>
+<rect x="162" y="320" width="136" height="40" rx="10" fill="#3f6e91" fill-opacity=".85"/><text x="230" y="345">Edit</text>
+<rect x="304" y="320" width="136" height="40" rx="10" fill="#3f6e91" fill-opacity=".85"/><text x="372" y="345">Reject</text>
+</g>
+<text x="280" y="394" font-size="12" fill="#475569" text-anchor="middle">Illustration drawn by hand. Fictional data; not a screenshot.</text>
+</g>
+</svg>

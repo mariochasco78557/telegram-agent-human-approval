@@ -1,0 +1,11 @@
+{
+  "description": "The owner edits a proposal: the old card is superseded, the edited one is approved and written once.",
+  "steps": [
+    { "say": "Note: call the workshop technician about the 3D printer", "expect_card": "Add a note" },
+    { "wait_idle": true },
+    { "tap": "edit", "expect": "Send the new text for card" },
+    { "say": "Call the workshop technician about the 3D printer before Friday", "expect_card": "Edited version of" , "expect": "Replaced by card" },
+    { "tap": "approve", "expect_answers": ["Approved and executed once"] },
+    { "expect_sinks": { "notes": 1 }, "expect_ledger": { "start": 1, "commit": 1 } }
+  ]
+}
